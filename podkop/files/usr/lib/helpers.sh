@@ -260,12 +260,13 @@ download_to_file() {
     local http_proxy_address="$3"
     local retries="${4:-3}"
     local wait="${5:-2}"
+    local timeout="${6:-30}"
 
     for attempt in $(seq 1 "$retries"); do
         if [ -n "$http_proxy_address" ]; then
-            http_proxy="http://$http_proxy_address" https_proxy="http://$http_proxy_address" wget -O "$filepath" "$url" && break
+            http_proxy="http://$http_proxy_address" https_proxy="http://$http_proxy_address" wget -T "$timeout" -O "$filepath" "$url" && break
         else
-            wget -O "$filepath" "$url" && break
+            wget -T "$timeout" -O "$filepath" "$url" && break
         fi
 
         log "Attempt $attempt/$retries to download $url failed" "warn"
